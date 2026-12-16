@@ -442,7 +442,7 @@ private inline fun <T : Entity> Sequence<T>.compareTo(
  * positive integer otherwise.
  */
 private fun Sequence<String?>.compareTo(ignoreCase: Boolean, other: Sequence<String?>): Int {
-    for ((lhs, rhs) in this.zip(other)) {
+    for ([lhs, rhs] in this.zip(other)) {
         val result = lhs.compareTo(ignoreCase, rhs)
 
         if (result == 0) {

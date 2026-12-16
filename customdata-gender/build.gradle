@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.library'
-    id 'kotlin-android'
     id 'kotlin-parcelize'
     id 'maven-publish'
 }
@@ -9,18 +8,22 @@ apply from: "$rootDir/jitpack-publish.gradle"
 
 android {
     namespace = 'contacts.entities.custom.gender'
+    compileSdk = versions.android.compileSdk
 
     defaultConfig {
-        minSdk versions.android.minSdk
-        targetSdk versions.android.targetSdk
-        compileSdk {
-            version = release(versions.android.compileSdk)
-        }
+        minSdk = versions.android.minSdk
     }
 
     compileOptions {
-        sourceCompatibility versions.java.version
-        targetCompatibility versions.java.version
+        sourceCompatibility = versions.java.version
+        targetCompatibility = versions.java.version
+    }
+
+    lint {
+        targetSdk = versions.android.targetSdk
+    }
+    testOptions {
+        targetSdk = versions.android.targetSdk
     }
 }
 

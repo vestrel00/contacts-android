@@ -5,7 +5,7 @@ There are only a few loose guidelines to follow. Read the **Setup** and **Guidel
 ## Setup
 
 To open, build, and run this project, you will need to use 
-[Android Studio Otter 2 Feature Drop | 2025.2.2 Patch 1][android-studio] or later versions.
+[Android Studio Rabbit 3 | 2026.2.3][android-studio] or later versions.
 
 If you run into any build issues, open up Android Studio preferences and make sure the following is 
 set correctly...

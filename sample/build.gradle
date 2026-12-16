@@ -1,22 +1,19 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
 }
 
 android {
     namespace = 'contacts.sample'
+    compileSdk = versions.android.compileSdk
 
     defaultConfig {
-        minSdk versions.android.minSdk
-        targetSdk versions.android.targetSdk
-        compileSdk {
-            version = release(versions.android.compileSdk)
-        }
+        minSdk = versions.android.minSdk
+        targetSdk = versions.android.targetSdk
     }
 
     compileOptions {
-        sourceCompatibility versions.java.version
-        targetCompatibility versions.java.version
+        sourceCompatibility = versions.java.version
+        targetCompatibility = versions.java.version
     }
 
     buildFeatures {

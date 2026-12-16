@@ -27,7 +27,7 @@ import contacts.core.util.applyBlockedNumberBatch
  * ```java
  * val result = blockedNumbersInsert
  *      .blockedNumbers(NewBlockedNumber(number = "(555) 555-5555"))
- *      .commit()
+ *      .commit();
  * ```
  *
  * In Java,

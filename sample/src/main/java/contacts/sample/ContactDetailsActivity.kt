@@ -20,7 +20,9 @@ import contacts.permissions.queryWithPermission
 import contacts.sample.util.createPinnedShortcut
 import contacts.sample.util.getSerializableCompat
 import contacts.sample.view.ContactView
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Shows all Data of all RawContacts associated with the given Contact with [CONTACT_LOOKUP_KEY].
@@ -167,7 +169,11 @@ class ContactDetailsActivity : BaseActivity() {
             R.id.create_shortcut -> {
                 val contact = contactView.contact
                 if (contact != null && contact is ExistingContactEntity) {
-                    contact.createPinnedShortcut(this)
+                    launch {
+                        withContext(Dispatchers.IO) {
+                            contact.createPinnedShortcut(this@ContactDetailsActivity)
+                        }
+                    }
                 }
             }
 

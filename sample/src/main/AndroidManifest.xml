@@ -15,7 +15,7 @@
          directories returned by Context.getExternalFilesDir(String)
          and Context.getExternalCacheDir()
 
-         Used in PhotoView.
+         Used in PhotoView to access images.
     -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
